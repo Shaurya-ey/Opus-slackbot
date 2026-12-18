@@ -9,11 +9,22 @@ const app = new App({
 });
 
 (async () => {
-    app.event('member_joined_channel', async ({ event, say }) => {
+    app.event('member_joined_channel', async ({ event, say, client }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}>`)
+            const result = await say(`Heyo <@${event.user}>! Welcome to the channel! :yay-67:`);
+
+            await app.client.reactions.add({
+                    channel: event.channel,
+                    timestamp: result.ts!,
+                    name: "rock-sus",
+                });
         }
     });
+
+    // secret message
+    app.message("yo opus",async ({say}) => {
+        await say("Bhaw-Bhaw");
+    })
 
     await app.start(process.env.PORT || 3000)
 
