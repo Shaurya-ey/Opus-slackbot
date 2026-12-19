@@ -26,6 +26,47 @@ const app = new App({
         await say("Bhaw-Bhaw");
     })
 
+    // show available commands
+    app.command("/opus-help", async ({ ack, respond }) => {
+        await ack();
+        await respond(
+            "Hey! Here's what I can do for you:\n\n" +
+            " `/woof` - Make me bark\n" +
+            " `/opus-help` - Show this command list\n" +
+            " `/opus-secret` - Get a hint for secret\n" +
+            " `/opus-coffee-brk` - Get a random coffee message"
+        );
+    });
+
+    // make opus bark
+    app.command("/woof", async ({ ack, respond }) =>{
+        await ack();
+        await respond("Bhaw bhaw");
+    })
+
+    // secret codeword hint
+    app.command("/opus-secret", async ({ ack, respond }) =>{
+        await ack();
+        await respond("Sshhhh.... try saying 'hey opus'");
+    });
+
+    // random coffee break message
+    app.command("/opus-coffee-brk", async ({ack, respond}) =>{
+        await ack();
+        const messages = [
+            "Time for a coffee break! ☕",
+            "Take a break, you deserve it! ☕",
+            "Stay hydrated and keep building! ☕"
+        ];
+
+        const randomMessage = messages[
+            Math.floor(Math.random() * messages.length)
+        ] ?? "Time for a coffee break! ☕";
+
+        await respond(randomMessage);
+    });
+
+
     await app.start(process.env.PORT || 3000)
 
     app.logger.info('Your Slack bot is running!');
