@@ -27,9 +27,9 @@ const app = new App({
     })
 
     // show available commands
-    app.command("/opus-help", async ({ ack, respond }) => {
+    app.command("/opus-help", async ({ ack, say }) => {
         await ack();
-        await respond(
+        await say(
             "Hey! Here's what I can do for you:\n\n" +
             " `/woof` - Make me bark\n" +
             " `/opus-help` - Show this command list\n" +
