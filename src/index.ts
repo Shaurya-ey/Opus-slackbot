@@ -39,19 +39,19 @@ const app = new App({
     });
 
     // make opus bark
-    app.command("/woof", async ({ ack, respond }) =>{
+    app.command("/woof", async ({ ack, say }) =>{
         await ack();
-        await respond("Bhaw bhaw");
+        await say("Bhaw bhaw");
     });
 
     // secret codeword hint
-    app.command("/opus-secret", async ({ ack, respond }) =>{
+    app.command("/opus-secret", async ({ ack, say }) =>{
         await ack();
-        await respond("Sshhhh.... try saying 'hey opus'");
+        await say("Sshhhh.... try saying 'hey opus'");
     });
 
     // random coffee break message
-    app.command("/opus-coffee-brk", async ({ack, respond}) =>{
+    app.command("/opus-coffee-brk", async ({ ack, say }) =>{
         await ack();
         const messages = [
             "Time for a coffee break! ☕",
@@ -63,7 +63,7 @@ const app = new App({
             Math.floor(Math.random() * messages.length)
         ] ?? "Time for a coffee break! ☕";
 
-        await respond(randomMessage);
+        await say(randomMessage);
     });
 
 
