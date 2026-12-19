@@ -15,6 +15,7 @@ Opus is a small welcomer Slack bot to make a channel a little more interactive a
 # Demo:
 
 The link to my public Slack channel: [Slack](https://hackclub.enterprise.slack.com/archives/C0CTZDHAX09)
+And don't forget to try the Bot!
 
 # What I used to make it
 - TypeScript
