@@ -42,7 +42,7 @@ const app = new App({
     app.command("/woof", async ({ ack, respond }) =>{
         await ack();
         await respond("Bhaw bhaw");
-    })
+    });
 
     // secret codeword hint
     app.command("/opus-secret", async ({ ack, respond }) =>{
