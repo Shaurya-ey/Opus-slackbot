@@ -4,9 +4,13 @@
 # What my project is?
 Opus is a small welcomer Slack bot to make a channel a little more interactive and fun. It automatically greets new member when they join the channel and adds an reaction on the message that it posted on the channel. Also it has a secret codeword when typed then bot gives a fun response.
 # What exactly it does?
-- Welcomes new user when joined.
-- Adds an rection on the message.
-- Has a secret codeword when posted on channel then bot gives a response.
+1. Welcomes new user when joined.
+2. Adds an rection on the message.
+3. Has a secret codeword when posted on channel then bot gives a response.
+4. Can be operated by  slash commands like:
+- /opus-help : for available commands.
+- opus/woof :  To make the bot bark.
+- opus/coffee-brk : Random coffee messages.
 # Demo:
 
 The link to my public Slack channel: [Slack](https://hackclub.enterprise.slack.com/archives/C0CTZDHAX09)
