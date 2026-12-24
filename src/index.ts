@@ -66,6 +66,92 @@ const app = new App({
         await say(randomMessage);
     });
 
+    // send gift
+    app.command("/opus-gift", async ({ ack, command, client }) => {
+        await ack();
+
+        await client.views.open({
+            trigger_id: command.trigger_id,
+            view: {
+                type: "modal",
+                callback_id: "opus_gift_submission",
+                private_metadata: command.channel_id,
+
+                title: {
+                    type: "plain_text",
+                    text: "Send Christmas gift"
+                },
+                submit:{
+                    type: "plain_text",
+                    text: "Send gift"
+                },
+                close:{
+                    type: "plain_text",
+                    text: "Cancel"
+                },
+                blocks:[
+                    {
+                        type: "input",
+                        block_id: "gift_message",
+                        label: {
+                            type: "plain_text",
+                            text: "Your message"
+                        },
+                        element: {
+                            type: "plain_text_input",
+                            action_id: "message",
+                            multiline: true,
+                            max_length: 200,
+                            placeholder: {
+                                type: "plain_text",
+                                text: "write a christmas message to Shaurya..."
+                            }
+                        }
+                    },
+                    {
+                        type: "input",
+                        block_id: "gift_picture",
+                        label: {
+                            type: "plain_text",
+                            text: "Choose your gift!"
+                        },
+                        element: {
+                            type: "static_select",
+                            action_id: "picture",
+                            placeholder: {
+                                type: "plain_text",
+                                text: "Select a gift"
+                            },
+                            options: [
+                                {
+                                    text: {
+                                        type: "plain_text",
+                                        text: "Gift 1 (blue)"
+                                    },
+                                    value: "gift 1.png"
+                                },
+                                {
+                                    text :{
+                                        type: "plain_text",
+                                        text: "Gift 2(Red)"
+                                    },
+                                    value: "gift 2.png"
+                                },
+                                {
+                                    text: {
+                                        type: "plain_text",
+                                        text: "Gift 3(Peach)"
+                                    },
+                                    value: "gift 3.png"
+                                },
+                            ]
+                        }
+                    }
+                ]
+            }
+        })
+    })
+
 
     await app.start(process.env.PORT || 3000)
 
