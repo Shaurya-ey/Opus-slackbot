@@ -1,7 +1,21 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
+import { readFileSync } from "node:fs";
+import { initializeApp, cert } from "firebase-admin/app";
+import { getDatabase } from "firebase-admin/database";
 
 config();
+
+const serviceAccount = JSON.parse(
+    readFileSync(process.env.FIREBASE_SERVICE_ACCOUNT_PATH!, "utf8")
+);
+
+initializeApp({
+    credential: cert(serviceAccount),
+    databaseURL: "https://xmas-tree-c4c91-default-rtdb.firebaseio.com"
+});
+
+const giftsRef = getDatabase().ref("gifts");
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
@@ -13,7 +27,7 @@ const app = new App({
         if (event.channel === process.env.CHANNEL_ID) {
             const result = await say(`Heyo <@${event.user}>! Welcome to the channel! :yay-67:`);
 
-            await app.client.reactions.add({
+            await client.reactions.add({
                     channel: event.channel,
                     timestamp: result.ts!,
                     name: "rock-sus",
@@ -34,7 +48,8 @@ const app = new App({
             " `/woof` - Make me bark\n" +
             " `/opus-help` - Show this command list\n" +
             " `/opus-secret` - Get a hint for secret\n" +
-            " `/opus-coffee-brk` - Get a random coffee message"
+            " `/opus-coffee-brk` - Get a random coffee message\n" +
+            " `/opus-gift` - Send a christmas message/gift to the tree decor website!"
         );
     });
 
@@ -81,15 +96,15 @@ const app = new App({
                     type: "plain_text",
                     text: "Send Christmas gift"
                 },
-                submit:{
+                submit: {
                     type: "plain_text",
                     text: "Send gift"
                 },
-                close:{
+                close: {
                     type: "plain_text",
                     text: "Cancel"
                 },
-                blocks:[
+                blocks: [
                     {
                         type: "input",
                         block_id: "gift_message",
@@ -150,6 +165,64 @@ const app = new App({
                 ]
             }
         });
+    });
+
+    // save submitted message
+    app.view("opus_gift_submission", async ({ ack, body, view, client }) => {
+        await ack();
+
+        const values = view.state.values;
+        const messageInput = values["gift_message"]?.["message"];
+        const pictureInput = values["gift_picture"]?.["picture"];
+
+        const message =
+            messageInput?.type === "plain_text_input"
+                ? messageInput.value?.trim() ?? ""
+                : "";
+
+        const picture =
+            pictureInput?.type === "static_select"
+                ? pictureInput.selected_option?.value ?? "gift 1.png"
+                : "gift 1.png";
+
+        const channelId = view.private_metadata;
+
+        try{
+            const result = await client.users.info({
+                user: body.user.id
+            });
+
+            const slackUser = result.user;
+            const senderName = 
+            slackUser?.profile?.display_name||
+            slackUser?.real_name||
+            slackUser?.name||
+            "A Slack friend";
+
+            // save 
+            await giftsRef.push({
+                name: senderName,
+                message: message,
+                drawing: "",
+                picture: picture,
+                x: 50,
+                y: 90
+            });
+
+            // confirmation
+            await client.chat.postEphemeral({
+                channel: channelId,
+                user: body.user.id,
+                text: "Your message has been sucessfully sent to: https://shaurya-ey.github.io/Decorate-my-tree/"
+            });
+        } catch (error){
+            console.error("Gift submission failed", error);
+            await client.chat.postEphemeral({
+                channel: channelId,
+                user: body.user.id,
+                text: "try again!"
+            });   
+        }
     });
 
 
