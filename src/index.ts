@@ -149,8 +149,8 @@ const app = new App({
                     }
                 ]
             }
-        })
-    })
+        });
+    });
 
 
     await app.start(process.env.PORT || 3000)
